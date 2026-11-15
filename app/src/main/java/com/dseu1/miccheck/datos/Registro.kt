@@ -34,6 +34,12 @@ object Registro {
         appContext = c
         carpeta = (c.getExternalFilesDir("registros") ?: File(c.filesDir, "registros")).apply { mkdirs() }
         hilo.execute { limpiarViejos() }
+        // Cierres inesperados: se anotan con la pila antes de que el proceso muera.
+        val anterior = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { hiloFallo, e ->
+            runCatching { cierreInesperado(hiloFallo, e) }
+            anterior?.uncaughtException(hiloFallo, e)
+        }
         val version = runCatching { c.packageManager.getPackageInfo(c.packageName, 0).versionName }.getOrNull()
         evento(
             "APP", "inicio",
@@ -53,6 +59,37 @@ object Registro {
             runCatching { archivoDe(ahora)?.appendText(linea + "\n") }
         }
     }
+
+    /** Un error atrapado (la app siguió funcionando). */
+    fun error(accion: String, e: Throwable, datos: Map<String, Any?> = emptyMap()) {
+        evento(accion, "error", datos + linkedMapOf("tipo" to e.javaClass.simpleName, "mensaje" to (e.message ?: e.cause?.message), "donde" to donde(e)))
+    }
+
+    private fun donde(e: Throwable): String? {
+        val propio = generateSequence(e) { it.cause }.flatMap { it.stackTrace.asSequence() }
+            .firstOrNull { it.className.startsWith("com.dseu1.miccheck") } ?: e.stackTrace.firstOrNull()
+        return propio?.let { "${it.fileName}:${it.lineNumber} (${it.methodName})" }
+    }
+
+    private fun cierreInesperado(hiloFallo: Thread, e: Throwable) {
+        val ahora = System.currentTimeMillis()
+        val pila = java.io.StringWriter().also { e.printStackTrace(java.io.PrintWriter(it)) }.toString()
+            .lines().take(60).joinToString("\n") { "    $it" }
+        val linea = Bitacora.linea(ahora, "CIERRE", "inesperado", linkedMapOf(
+            "hilo" to hiloFallo.name, "tipo" to e.javaClass.name, "mensaje" to e.message, "donde" to donde(e),
+        ))
+        val log = logcat(150)
+        val extra = if (log.isBlank()) "" else "    --- logcat de la app antes del cierre ---\n" + log.lines().joinToString("\n") { "    $it" } + "\n"
+        runCatching { archivoDe(ahora)?.appendText(linea + "\n" + pila + "\n" + extra) } // síncrono: el proceso está por morir
+    }
+
+    /** Últimas líneas del log de Android de esta app (Android solo deja leer las propias). */
+    fun logcat(lineas: Int): String = runCatching {
+        val p = ProcessBuilder("logcat", "-d", "-v", "time", "-t", lineas.toString()).redirectErrorStream(true).start()
+        val salida = p.inputStream.bufferedReader().use { it.readText() }
+        p.waitFor()
+        salida.trim()
+    }.getOrDefault("")
 
     /** Foto del estado del audio en este momento: modo, a dónde va la llamada, entradas y salidas. */
     fun equipo(context: Context): Map<String, Any?> = runCatching {
@@ -119,7 +156,9 @@ object Registro {
             if (sb.length + l[i].length + 1 > maxCaracteres) break
             sb.insert(0, l[i] + "\n")
         }
-        return "Registro de XX · El Juicio (MicCheck)\n\n$sb"
+        val log = logcat(200).takeLast(12_000)
+        val pie = if (log.isBlank()) "" else "\n--- logcat de la app (últimas líneas) ---\n$log"
+        return "Registro de XX · El Juicio (MicCheck)\n\n$sb$pie"
     }
 
     fun archivos(): List<File> =

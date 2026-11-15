@@ -34,12 +34,30 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Mantener presionado el ícono → «Enviar registro». -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/atajos_registro" />
         </activity>
 
         <service
             android:name=".audio.PuenteBluetooth"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+
+        <!-- Registro (log): arranca solo con el proceso; se comparte desde el atajo del ícono. -->
+        <provider
+            android:name="com.dseu1.miccheck.registro.RegistroInicio"
+            android:authorities="${applicationId}.registro"
+            android:exported="false"
+            android:initOrder="1000" />
+        <activity
+            android:name="com.dseu1.miccheck.registro.EnviarRegistroActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     </application>
 
 </manifest>
