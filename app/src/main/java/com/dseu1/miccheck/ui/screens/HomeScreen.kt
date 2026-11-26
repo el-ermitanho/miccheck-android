@@ -203,7 +203,7 @@ private fun RegistroCard(lineas: List<String>, vm: MainViewModel) {
         }
         TextButton(onClick = vm::refrescarRegistro) { Text("Actualizar") }
         Text(
-            "Desde el PC (cable): adb -s ZY22KKQ9LD pull /sdcard/Android/data/com.dseu1.miccheck/files/registros %USERPROFILE%\\Downloads\\eljuicio-registros",
+            "Desde el PC (cable): adb pull /sdcard/Android/data/com.dseu1.miccheck/files/registros %USERPROFILE%\\Downloads\\eljuicio-registros",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

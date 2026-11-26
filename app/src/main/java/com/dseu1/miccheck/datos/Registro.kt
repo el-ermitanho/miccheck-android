@@ -17,7 +17,7 @@ import java.util.concurrent.Executors
  *
  * Dónde queda: /sdcard/Android/data/com.dseu1.miccheck/files/registros/registro-AAAA-MM-DD.txt
  * Desde el PC (cable, depuración USB):
- *   adb -s ZY22KKQ9LD pull /sdcard/Android/data/com.dseu1.miccheck/files/registros %USERPROFILE%\Downloads\eljuicio-registros
+ *   adb -s <serie> pull /sdcard/Android/data/com.dseu1.miccheck/files/registros %USERPROFILE%\Downloads\eljuicio-registros
  * Desde el celular: botón «Enviar registro» (lo comparte como texto, por ejemplo con la app de Claude).
  *
  * No guarda audio ni lo que dices: solo niveles, estados y nombres de dispositivos.
