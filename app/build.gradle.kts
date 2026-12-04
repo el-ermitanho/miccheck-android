@@ -3,21 +3,36 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val versionCodeCi = findProperty("versionCodeCi")?.toString()?.toIntOrNull()
+val releaseKeystore = System.getenv("RELEASE_KEYSTORE_PATH")?.takeIf { file(it).exists() }
+
 android {
-    namespace = "com.dseu1.miccheck"
+    namespace = "io.github.el_ermitanho.eljuicio.app"
     // Las librerías actuales piden compileSdk 37 (aviso "AAR metadata").
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.dseu1.miccheck"
+        applicationId = "io.github.el_ermitanho.eljuicio.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        versionCode = versionCodeCi ?: 1
         versionName = "0.1"
+    }
+
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

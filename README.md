@@ -1,4 +1,4 @@
-# MicCheck
+# XX · El Juicio
 
 <p align="center"><img src="docs/carta.svg" alt="XX · El Juicio" width="180"></p>
 
@@ -12,7 +12,7 @@ App Android que revisa si el micrófono del celular funciona bien y da sugerenci
 - **Bluetooth para otras apps (experimental)**: Android no deja que una app elija el micrófono de las demás. Este modo deja abierto el canal de llamada del audífono (con una notificación para detenerlo); en muchos celulares, mientras está activo, las otras apps graban con el Bluetooth. Depende del fabricante. Pide los permisos «Dispositivos cercanos» (Bluetooth) y notificaciones.
 - **Registro**: cada acción (medidor, prueba de 5 s, grabadora, diagnóstico con sus resultados, elegir micrófono, «Bluetooth para otras apps») deja líneas con la hora, el micrófono elegido y el que usó Android, el modo de audio, a dónde va la llamada (SCO), entradas y salidas, y al final lo que llegó del micrófono: niveles por segundo, silencio digital, silenciado por Android, saturación. No guarda audio. Un archivo por día, 14 días.
   - Desde el celular: **Enviar registro** (o Copiar) y elegir la app de Claude.
-  - Desde el PC con cable: `adb -s ZY22KKQ9LD pull /sdcard/Android/data/com.dseu1.miccheck/files/registros %USERPROFILE%\Downloads\eljuicio-registros`
+  - Desde el PC con cable: `adb -s ZY22KKQ9LD pull /sdcard/Android/data/io.github.el_ermitanho.eljuicio.app/files/registros %USERPROFILE%\Downloads\eljuicio-registros`
 - **Diagnóstico completo** (unos 20 s, 3 pasos):
   1. *Ruido de fondo*: el usuario guarda silencio y se mide el ruido.
   2. *Tu voz*: el usuario habla; se mide cuánto sobresale la voz del ruido y si hay saturación.
@@ -41,7 +41,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 ## Estructura
 
 ```
-app/src/main/java/com/dseu1/miccheck/
+app/src/main/java/io/github/el_ermitanho/eljuicio/app/
 ├── MainActivity.kt            Única Activity; arranca Compose.
 ├── audio/
 │   ├── LevelMath.kt           Cálculos: RMS, pico, saturación, Goertzel, promedio en dB. Sin Android.
@@ -63,7 +63,7 @@ app/src/main/java/com/dseu1/miccheck/
 │   └── Diagnosis.kt           Mediciones → resultados y sugerencias. Umbrales en `Thresholds`.
 └── ui/
     ├── MainViewModel.kt       Estado de las pantallas y coordinación del audio (MVVM).
-    ├── MicCheckApp.kt         Elige pantalla: permiso, inicio o diagnóstico.
+    ├── ElJuicioApp.kt         Elige pantalla: permiso, inicio o diagnóstico.
     ├── components/LevelMeter.kt
     ├── screens/               PermissionScreen, HomeScreen, DiagnosisScreen.
     └── theme/Theme.kt         Material 3 con colores dinámicos (Android 12+).
@@ -85,3 +85,8 @@ AGP 9.4.0 (Kotlin integrado 2.4.10), Gradle 9.6.0, Compose BOM 2026.09.00, compi
 - Probar cada micrófono físico por separado (`AudioRecord.setPreferredMicrophoneDirection` / `setPreferredDevice`).
 - Guardar el historial de diagnósticos para comparar.
 - Pasar los textos a `strings.xml` (traducciones).
+
+## Instalar y actualizar
+
+APK OTA: [El Juicio](https://github.com/el-ermitanho/el-ermitanho.github.io/releases/download/el-juicio-ultima/el-juicio.apk).
+Detalles de firma y publicación en [docs/ota.md](docs/ota.md).

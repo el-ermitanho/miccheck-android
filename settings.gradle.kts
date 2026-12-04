@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MicCheck"
+rootProject.name = "El Juicio"
 include(":app")

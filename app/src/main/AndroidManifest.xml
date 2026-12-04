@@ -25,7 +25,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MicCheck">
+        android:theme="@style/Theme.ElJuicio">
 
         <activity
             android:name=".MainActivity"
@@ -47,12 +47,12 @@
 
         <!-- Registro (log): arranca solo con el proceso; se comparte desde el atajo del ícono. -->
         <provider
-            android:name="com.dseu1.miccheck.registro.RegistroInicio"
+            android:name="io.github.el_ermitanho.eljuicio.app.registro.RegistroInicio"
             android:authorities="${applicationId}.registro"
             android:exported="false"
             android:initOrder="1000" />
         <activity
-            android:name="com.dseu1.miccheck.registro.EnviarRegistroActivity"
+            android:name="io.github.el_ermitanho.eljuicio.app.registro.EnviarRegistroActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"
