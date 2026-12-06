@@ -50,4 +50,25 @@ class BitacoraTest {
     fun sinAudio() {
         assertEquals(mapOf("audio" to "no llegó audio"), Bitacora.Estadistica().resumen())
     }
+
+    @Test
+    fun ocultaTokensAunqueLaClaveNoLoDiga() {
+        val pat = "abcdefghijklmnopqrstuvwxyz234567abcdefghijklmnopqrst" // 52, base32
+        val l = Bitacora.linea(0L, "AZURE", "error", mapOf(
+            "mensaje" to "fallo con $pat", "url" to "Authorization: Basic OnBhdHNlY3JldG8xMjM0NTY3OA==",
+        ))
+        assertFalse(l.contains(pat)); assertFalse(l.contains("OnBhdHNl"))
+        assertTrue(l.contains("mensaje=fallo con ***"))
+        assertEquals("proyecto Banco_de_Occidente #75779", Bitacora.ocultarSecretos("proyecto Banco_de_Occidente #75779"))
+    }
+
+    @Test
+    fun elLogcatDeEnviarRegistroTambienSeTapa() {
+        val pat = "abcdefghijklmnopqrstuvwxyz234567abcdefghijklmnopqrst" // 52, base32
+        val logcat = "12-06 10:00:01.000 D/Red(123): intento con $pat y Authorization: Bearer abcdefghijklmnop12345678"
+        val tapado = Bitacora.ocultarSecretos(logcat)
+        assertFalse(tapado.contains(pat)); assertFalse(tapado.contains("abcdefghijklmnop12345678"))
+        assertTrue(tapado.contains("intento con ***"))
+        assertEquals("12-06 10:00:01.000 D/Red(123): conectado", Bitacora.ocultarSecretos("12-06 10:00:01.000 D/Red(123): conectado"))
+    }
 }
