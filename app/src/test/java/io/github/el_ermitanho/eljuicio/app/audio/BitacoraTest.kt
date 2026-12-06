@@ -74,7 +74,7 @@ class BitacoraTest {
 
     @Test
     fun ocultaClavesDeGoogleYTokensLargosPeroNoHashes() {
-        val google = "AIzaSyDaGmWlfuNv7a1B2c3D4e5F6g7H8i9J0kL" // AIza + 35
+        val google = "AIza" + "SyEJEMPLOfalso" + "x".repeat(21) // AIza + 35
         val largo = "A1b2C3d4E5A1b2C3d4E5A1b2C3d4E5A1b2C3d4E5A1b2C3d4E5A1b2C3d4E5A1b2C3d4E5A1b2C3d4E5wxyz" // 84 alfanuméricos
         assertEquals(39, google.length); assertEquals(84, largo.length)
         assertEquals("***", Bitacora.ocultarSecretos(google))
