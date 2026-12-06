@@ -80,7 +80,7 @@ object Registro {
         ))
         val log = logcat(150)
         val extra = if (log.isBlank()) "" else "    --- logcat de la app antes del cierre ---\n" + log.lines().joinToString("\n") { "    $it" } + "\n"
-        runCatching { archivoDe(ahora)?.appendText(linea + "\n" + pila + "\n" + extra) } // síncrono: el proceso está por morir
+        runCatching { archivoDe(ahora)?.appendText(Bitacora.ocultarSecretos(linea + "\n" + pila + "\n" + extra)) } // síncrono: el proceso está por morir
     }
 
     /** Últimas líneas del log de Android de esta app (Android solo deja leer las propias). */
@@ -156,7 +156,7 @@ object Registro {
             if (sb.length + l[i].length + 1 > maxCaracteres) break
             sb.insert(0, l[i] + "\n")
         }
-        val log = logcat(200).takeLast(12_000)
+        val log = Bitacora.ocultarSecretos(logcat(200)).takeLast(12_000)
         val pie = if (log.isBlank()) "" else "\n--- logcat de la app (últimas líneas) ---\n$log"
         return "Registro de XX · El Juicio\n\n$sb$pie"
     }

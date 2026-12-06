@@ -17,6 +17,17 @@ object Bitacora {
 
     private val formatoHora = ThreadLocal.withInitial { SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US) }
 
+    /**
+     * Valores que parecen secretos aunque la clave no lo diga (auditoría del 3 dic 2026): PAT de Azure
+     * (52 caracteres base32 o 84 alfanuméricos), encabezados Basic/Bearer y llaves de Google (AIza…).
+     */
+    private val valoresSecretos = Regex(
+        "\\b[a-z2-7]{52}\\b|\\b[A-Za-z0-9]{84}\\b|(?i:\\b(?:basic|bearer)\\s+)[A-Za-z0-9+/=._~-]{16,}|\\bAIza[0-9A-Za-z_-]{20,}",
+    )
+
+    /** Reemplaza por *** lo que parezca un token dentro de un texto. Público para probarlo. */
+    fun ocultarSecretos(s: String): String = valoresSecretos.replace(s, "***")
+
     fun linea(momento: Long, accion: String, fase: String, datos: Map<String, Any?>): String {
         val sb = StringBuilder()
         sb.append(formatoHora.get()!!.format(Date(momento))).append(" | ").append(accion).append(" | ").append(fase)
@@ -25,8 +36,8 @@ object Bitacora {
             val texto = when (v) {
                 is Double -> numero(v)
                 is Float -> numero(v.toDouble())
-                is Collection<*> -> v.joinToString(" ")
-                else -> v.toString()
+                is Collection<*> -> ocultarSecretos(v.joinToString(" "))
+                else -> ocultarSecretos(v.toString())
             }
             if (texto.isEmpty()) continue
             sb.append(" | ").append(k).append('=').append(limpiar(texto))
