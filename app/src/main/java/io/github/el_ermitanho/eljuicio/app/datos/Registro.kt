@@ -15,9 +15,9 @@ import java.util.concurrent.Executors
 /**
  * Registro de todo lo que se hace en El Juicio: una línea por evento, un archivo por día, 14 días.
  *
- * Dónde queda: /sdcard/Android/data/io.github.el_ermitanho.eljuicio.app/files/registros/registro-AAAA-MM-DD.txt
+ * Dónde queda: almacenamiento privado de la app (files/registros/registro-AAAA-MM-DD.txt), no el externo:
+ * así ninguna otra app lo lee en Android 8-10 (pendiente de seguridad del 6 dic 2026).
  * Desde el PC (cable, depuración USB):
- *   adb -s <serie> pull /sdcard/Android/data/io.github.el_ermitanho.eljuicio.app/files/registros %USERPROFILE%\Downloads\eljuicio-registros
  * Desde el celular: botón «Enviar registro» (lo comparte como texto, por ejemplo con la app de Claude).
  *
  * No guarda audio ni lo que dices: solo niveles, estados y nombres de dispositivos.
@@ -32,8 +32,12 @@ object Registro {
         if (carpeta != null) return
         val c = context.applicationContext
         appContext = c
-        carpeta = (c.getExternalFilesDir("registros") ?: File(c.filesDir, "registros")).apply { mkdirs() }
-        hilo.execute { limpiarViejos() }
+        carpeta = File(c.filesDir, "registros").apply { mkdirs() }
+        hilo.execute {
+            // Antes iba al almacenamiento externo (legible por otras apps en Android 8-10): se borra lo que quedó.
+            runCatching { c.getExternalFilesDir(null)?.let { File(it, "registros") }?.takeIf { it.exists() }?.deleteRecursively() }
+            limpiarViejos()
+        }
         // Cierres inesperados: se anotan con la pila antes de que el proceso muera.
         val anterior = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { hiloFallo, e ->

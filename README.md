@@ -12,7 +12,7 @@ App Android que revisa si el micrófono del celular funciona bien y da sugerenci
 - **Bluetooth para otras apps (experimental)**: Android no deja que una app elija el micrófono de las demás. Este modo deja abierto el canal de llamada del audífono (con una notificación para detenerlo); en muchos celulares, mientras está activo, las otras apps graban con el Bluetooth. Depende del fabricante. Pide los permisos «Dispositivos cercanos» (Bluetooth) y notificaciones.
 - **Registro**: cada acción (medidor, prueba de 5 s, grabadora, diagnóstico con sus resultados, elegir micrófono, «Bluetooth para otras apps») deja líneas con la hora, el micrófono elegido y el que usó Android, el modo de audio, a dónde va la llamada (SCO), entradas y salidas, y al final lo que llegó del micrófono: niveles por segundo, silencio digital, silenciado por Android, saturación. No guarda audio. Un archivo por día, 14 días.
   - Desde el celular: **Enviar registro** (o Copiar) y elegir la app de Claude.
-  - Desde el PC con cable: `adb -s ZY22KKQ9LD pull /sdcard/Android/data/io.github.el_ermitanho.eljuicio.app/files/registros %USERPROFILE%\Downloads\eljuicio-registros`
+  - Queda en el almacenamiento privado de la app (desde el 14 dic 2026; antes en `/sdcard/Android/data/…`, que en Android 8-10 otras apps podían leer). Ya no se saca con `adb pull`: usa **Enviar registro**.
 - **Diagnóstico completo** (unos 20 s, 3 pasos):
   1. *Ruido de fondo*: el usuario guarda silencio y se mide el ruido.
   2. *Tu voz*: el usuario habla; se mide cuánto sobresale la voz del ruido y si hay saturación.
