@@ -203,7 +203,7 @@ private fun RegistroCard(lineas: List<String>, vm: MainViewModel) {
         }
         TextButton(onClick = vm::refrescarRegistro) { Text("Actualizar") }
         Text(
-            "Desde el PC (cable): adb pull /sdcard/Android/data/io.github.el_ermitanho.eljuicio.app/files/registros %USERPROFILE%\\Downloads\\eljuicio-registros",
+            "El registro queda en el almacenamiento privado de la app: compártelo con «Enviar registro».",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
