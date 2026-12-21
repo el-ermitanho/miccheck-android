@@ -20,7 +20,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.dp
 import io.github.el_ermitanho.eljuicio.app.audio.LevelMath
-import io.github.el_ermitanho.eljuicio.app.ui.theme.StatusColors
+import io.github.el_ermitanho.eljuicio.app.ui.tema.StatusColors
 
 /** Rango visible de la barra: de -80 dBFS (izquierda) a 0 dBFS (derecha). */
 private const val METER_FLOOR_DB = -80.0

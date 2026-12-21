@@ -27,7 +27,7 @@ import io.github.el_ermitanho.eljuicio.app.diagnosis.CheckResult
 import io.github.el_ermitanho.eljuicio.app.diagnosis.Status
 import io.github.el_ermitanho.eljuicio.app.ui.DiagnosisState
 import io.github.el_ermitanho.eljuicio.app.ui.components.LevelMeter
-import io.github.el_ermitanho.eljuicio.app.ui.theme.StatusColors
+import io.github.el_ermitanho.eljuicio.app.ui.tema.StatusColors
 
 /** Pantalla del diagnóstico: pasos en curso, resultados o error. */
 @Composable
