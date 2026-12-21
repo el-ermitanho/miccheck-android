@@ -34,7 +34,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.widget.Toast
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.text.font.FontFamily
 import kotlinx.coroutines.launch
 import androidx.core.content.ContextCompat
 import androidx.compose.ui.Alignment
@@ -42,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.el_ermitanho.arcanos.ui.Arcanos
 import io.github.el_ermitanho.eljuicio.app.audio.EnvironmentInfo
 import io.github.el_ermitanho.eljuicio.app.audio.MicKind
 import io.github.el_ermitanho.eljuicio.app.audio.MicOption
@@ -53,7 +53,7 @@ import io.github.el_ermitanho.eljuicio.app.ui.RecordPhase
 import io.github.el_ermitanho.eljuicio.app.ui.RecordState
 import io.github.el_ermitanho.eljuicio.app.ui.components.LevelMeter
 import io.github.el_ermitanho.eljuicio.app.ui.components.formatDb
-import io.github.el_ermitanho.eljuicio.app.ui.theme.StatusColors
+import io.github.el_ermitanho.eljuicio.app.ui.tema.StatusColors
 
 /** Pantalla principal: diagnóstico, medidor en vivo, grabar y escuchar, e información del equipo. */
 @Composable
@@ -170,7 +170,7 @@ private fun RegistroCard(lineas: List<String>, vm: MainViewModel) {
                 val partes = l.split(" | ")
                 val corto = listOfNotNull(partes.getOrNull(0)?.substringAfter(' ')?.substringBefore('.'), partes.getOrNull(1), partes.getOrNull(2),
                     partes.firstOrNull { it.startsWith("resultado=") || it.startsWith("estado=") || it.startsWith("nivel_prom_dbfs=") })
-                Text(corto.joinToString(" · "), style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+                Text(corto.joinToString(" · "), style = Arcanos.estilos.codigo)
             }
         }
         Spacer(Modifier.height(10.dp))
