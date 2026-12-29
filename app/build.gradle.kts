@@ -8,8 +8,12 @@ val releaseKeystore = System.getenv("RELEASE_KEYSTORE_PATH")?.takeIf { file(it).
 
 android {
     namespace = "io.github.el_ermitanho.eljuicio.app"
-    // Las librerías actuales piden compileSdk 37 (aviso "AAR metadata").
-    compileSdk = 37
+    // Las librerías actuales piden compileSdk 37.1 (aviso "AAR metadata").
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "io.github.el_ermitanho.eljuicio.app"
