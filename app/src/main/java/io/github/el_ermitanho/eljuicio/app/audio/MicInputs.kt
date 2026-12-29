@@ -43,6 +43,8 @@ object MicInputs {
     private fun nameOf(device: AudioDeviceInfo, kind: MicKind): String {
         if (kind == MicKind.BUILTIN) {
             // Algunos celulares reportan cada micrófono con su posición en la dirección ("bottom", "back"…).
+            // La dirección es pública desde Android 9 (API 28); antes queda sin posición.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return ""
             return when (device.address.lowercase()) {
                 "bottom" -> "inferior"
                 "back" -> "trasero"
